@@ -1,0 +1,121 @@
+/* Reset básico de estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif; /* Fonte com serifa similar à da imagem */
+}
+
+body {
+    background-color: #f4f3f0; /* Fundo ligeiramente acinzentado/quente */
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Barra de Navegação (Navbar) --- */
+.navbar {
+    background-color: #21af58; /* Tom marrom do topo */
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+}
+
+.navbar .logo {
+    font-weight: bold;
+}
+
+.navbar .nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.navbar .nav-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Conteúdo Principal --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.main-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* --- Container dos Cards --- */
+.cards-container {
+    display: flex;
+    gap: 0px; /* Colados um no outro como na imagem, mude para 15px se quiser espaço */
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Estrutura do Card --- */
+.card {
+    background-color: #ffffff;
+    width: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 350px; /* Ajuste de altura da imagem */
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+}
+
+/* --- Efeito Hover (Descubra a Verdade) --- */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(60, 154, 231, 0.9); /* Fundo vermelho semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    opacity: 0; /* Escondido por padrão */
+    transition: opacity 0.3s ease; /* Transição suave */
+}
+
+/* Quando passar o mouse sobre o wrapper da imagem, o overlay aparece */
+.card-image-wrapper:hover .card-overlay {
+    opacity: 1;
+}
+
+/* --- Texto do Card --- */
+.card-text {
+    padding: 15px;
+    background-color: #fcfbf9;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    border-top: 1px solid #eee;
+    flex-grow: 1;
+}
